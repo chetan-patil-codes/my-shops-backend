@@ -244,7 +244,7 @@ def get_home_feed() -> dict[str, list[dict]]:
             "subtitle": "Titanium. So strong. So light. So Pro.",
             "brand": "Apple",
             "placement": "strip",
-            "video_url": "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1&mute=1&loop=1&controls=0&playlist=dQw4w9WgXcQ",
+            "video_url": "https://www.youtube.com/embed/xqyUdNxWazA?autoplay=1&mute=1&loop=1&controls=0&playlist=xqyUdNxWazA",
             "cta": "Buy Now"
         },
         {

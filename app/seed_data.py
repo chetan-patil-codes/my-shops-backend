@@ -91,7 +91,7 @@ BASE_PRODUCTS = [
         "tags": ["Cooking", "Appliance", "Kitchen"],
         "features": ["7-in-1 multi-cooker", "13 programs", "Stainless steel"],
         "specifications": {"Capacity": "6 Quart", "Material": "Stainless Steel", "Power": "1000W"},
-        "images": ["https://images.unsplash.com/photo-1585515656973-6f33f08ad4b5?auto=format&fit=crop&w=1200&q=80"]
+        "images": ["https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=80"]
     },
     {
         "name": "Men's Cotton Kurta Pyjama Set (XL)",
@@ -106,7 +106,7 @@ BASE_PRODUCTS = [
         "tags": ["Ethnic", "Clothing", "Men"],
         "features": ["100% Cotton", "Comfortable fit", "Festive wear"],
         "specifications": {"Material": "Cotton", "Size": "XL", "Type": "Set"},
-        "images": ["https://images.unsplash.com/photo-1596455607563-ad6193f76b17?auto=format&fit=crop&w=1200&q=80"]
+        "images": ["https://images.unsplash.com/photo-1550614000-4b95d4ed7dd7?auto=format&fit=crop&w=1200&q=80"]
     },
     {
         "name": "Puma Pioneer 25L Backpack",
@@ -239,8 +239,8 @@ BASE_PRODUCTS = [
         "features": ["Digital controls", "Low-oil cooking", "Compact body"],
         "specifications": {"Capacity": "4.5L", "Power": "1500W", "Warranty": "1 year"},
         "images": [
-            "https://images.unsplash.com/photo-1585515656973-6f33f08ad4b5?auto=format&fit=crop&w=1200&q=80",
-            "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=80"
+            "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?auto=format&fit=crop&w=1200&q=80"
         ]
     },
     {
