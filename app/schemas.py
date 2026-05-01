@@ -61,3 +61,51 @@ class ProductListResponse(BaseModel):
 class CategoryResponse(BaseModel):
     name: str
     count: int
+
+
+class BannerSlide(BaseModel):
+    id: str
+    title: str
+    subtitle: str
+    cta: str
+    theme: str
+
+
+class DealCard(BaseModel):
+    title: str
+    subtitle: str
+    savings: str
+    category: str
+
+
+class BrandOffer(BaseModel):
+    brand: str
+    offer: str
+    category: str
+
+
+class VideoAd(BaseModel):
+    id: str
+    title: str
+    subtitle: str
+    brand: str
+    placement: str
+    video_url: str
+    cta: str
+
+
+class HomeFeedResponse(BaseModel):
+    banners: list[BannerSlide]
+    flash_sale: list[ProductResponse]
+    top_picks: list[ProductResponse]
+    deals: list[DealCard]
+    brand_offers: list[BrandOffer]
+    video_ads: list[VideoAd]
+
+
+class AIChatRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=500)
+
+
+class AIChatResponse(BaseModel):
+    reply: str

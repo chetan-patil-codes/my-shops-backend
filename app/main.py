@@ -1,11 +1,23 @@
+import os
+
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 from .auth import CurrentUser, authenticate_user, build_auth_response, create_user
-from .repository import get_product_by_slug, initialize_database, list_categories, list_products
+from .repository import (
+    build_ai_reply,
+    get_home_feed,
+    get_product_by_slug,
+    initialize_database,
+    list_categories,
+    list_products,
+)
 from .schemas import (
+    AIChatRequest,
+    AIChatResponse,
     AuthResponse,
     CategoryResponse,
+    HomeFeedResponse,
     LoginRequest,
     ProductListResponse,
     ProductResponse,
@@ -16,9 +28,17 @@ from .schemas import (
 
 app = FastAPI(title="MyShops API", version="1.0.0")
 
+frontend_origins_env = os.getenv("FRONTEND_ORIGINS", "")
+frontend_origins = [origin.strip() for origin in frontend_origins_env.split(",") if origin.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        *frontend_origins,
+    ],
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -72,3 +92,13 @@ def get_product(slug: str):
 @app.get("/categories", response_model=list[CategoryResponse])
 def get_categories():
     return list_categories()
+
+
+@app.get("/home-feed", response_model=HomeFeedResponse)
+def get_homepage_feed():
+    return get_home_feed()
+
+
+@app.post("/ai/chat", response_model=AIChatResponse)
+def ai_chat(payload: AIChatRequest):
+    return {"reply": build_ai_reply(payload.message)}
